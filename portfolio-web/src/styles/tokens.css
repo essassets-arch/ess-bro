@@ -1,0 +1,43 @@
+/* ============================================================================
+   EMPEROR SMART SOLUTIONS — OBSIDIAN DARKROOM & SMOKED PETROL-TEAL TOKENS
+   Zero blue-navy (#0F172A) · Zero neon AI slop · Industrial Swiss Precision
+   ============================================================================ */
+
+:root {
+  /* Surface Ladder */
+  --bg-canvas: #060709;
+  --bg-surface: #0c0e12;
+  --bg-surface-elevated: #12151c;
+  --bg-subtle: #181c25;
+
+  /* Architectural Hairline Borders */
+  --border-subtle: rgba(255, 255, 255, 0.065);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(27, 139, 170, 0.55);
+
+  /* Text Ladder (WCAG AA/AAA Contrast on Obsidian) */
+  --text-primary: #f5f3ee;
+  --text-secondary: #a1a8b5;
+  --text-muted: #767f90;
+
+  /* Authentic ESS Smoked Petrol-Teal & Restrained Brushed Brass */
+  --brand-teal-deep: #0e3b4d;
+  --brand-teal: #146b84;
+  --brand-teal-bright: #1b8baa;
+  --brand-teal-soft: rgba(20, 107, 132, 0.16);
+  --brand-teal-glow: rgba(27, 139, 170, 0.24);
+
+  --accent-brass: #c7934b;
+  --accent-brass-soft: rgba(199, 147, 75, 0.14);
+
+  /* Semantic Status Tokens */
+  --status-live: #2ab684;
+  --status-sandbox: #1b8baa;
+  --status-guided: #c7934b;
+  --status-danger: #d95c5c;
+
+  /* Radii & Spacing Rhythm */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}

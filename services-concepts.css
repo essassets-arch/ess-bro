@@ -1,0 +1,872 @@
+/* ==========================================================================
+   EMPEROR SMART SOLUTIONS PVT. LTD. — 3 Bespoke Non-AI Visual Concepts (4:5)
+   Concept A: Monolith Editorial (Warm Archival Print + Sunlit Limestone)
+   Concept B: Obsidian Sculpture (Matte Darkroom + Brushed Aluminum & Glass)
+   Concept C: Swiss Graphic Studio (Modernist Petrol-Teal + Warm Chalk + Brass)
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: #141517;
+  color: #161513;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+/* ---------- Browser Comparison Gallery Shell (Hidden During Isolated Export) ---------- */
+.gallery-top {
+  max-width: 1120px;
+  margin: 34px auto 10px;
+  padding: 0 24px;
+  color: #F4F2EC;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.gallery-top h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.gallery-top span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #9A9892;
+}
+
+.concepts-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 54px;
+  padding: 20px 24px 80px;
+}
+
+.concept-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.concept-caption {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #BDB9B0;
+}
+
+/* ---------- Base 4:5 Poster Frame ---------- */
+.poster {
+  width: 1080px;
+  height: 1350px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.58);
+}
+
+/* Subtle organic tactile paper/print grain overlay */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   CONCEPT A — MONOLITH EDITORIAL
+   Warm Archival Cotton Paper · Sunlit Limestone · Instrument Serif + Grotesk
+   ========================================================================== */
+#concept-a {
+  background: #F4EFE6;
+  color: #181715;
+  padding: 48px 66px 46px;
+}
+
+#concept-a .grain-overlay {
+  opacity: 0.042;
+  mix-blend-mode: multiply;
+}
+
+.a-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  border-bottom: 1.5px solid #181715;
+  position: relative;
+  z-index: 2;
+}
+
+.a-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.a-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  display: block;
+}
+
+.a-company {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #181715;
+}
+
+.a-folio {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6B645A;
+}
+
+.a-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: end;
+  padding: 34px 0 34px;
+  position: relative;
+  z-index: 2;
+}
+
+.a-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 102px;
+  font-weight: 400;
+  line-height: 0.91;
+  letter-spacing: -0.02em;
+  color: #161513;
+}
+
+.a-title em {
+  font-style: italic;
+  color: #11455A;
+  display: block;
+}
+
+.a-photo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a-photo-frame {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  border: 1px solid rgba(24, 23, 21, 0.14);
+}
+
+.a-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  filter: contrast(1.03) saturate(0.92);
+}
+
+.a-photo-note {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #70695E;
+}
+
+.a-index {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-top: 1.5px solid #181715;
+  position: relative;
+  z-index: 2;
+}
+
+.a-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(24, 23, 21, 0.16);
+}
+
+.a-row:last-child {
+  border-bottom: none;
+}
+
+.a-svc-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 27.5px;
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  color: #161513;
+  line-height: 1.15;
+}
+
+.a-row-mark {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 24px;
+  color: #11455A;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+.a-footer {
+  margin-top: 14px;
+  padding-top: 24px;
+  border-top: 1.5px solid #181715;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.a-contact-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a-contact-primary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 17.5px;
+  font-weight: 600;
+  color: #161513;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+}
+
+.a-sep {
+  color: rgba(24, 23, 21, 0.32);
+  font-weight: 400;
+}
+
+.a-web {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #11455A;
+  letter-spacing: -0.01em;
+}
+
+.a-legal {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(24, 23, 21, 0.14);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  color: #5C554C;
+  text-transform: uppercase;
+}
+
+.a-legal strong {
+  color: #181715;
+  font-weight: 600;
+}
+
+.a-qr {
+  background: #FFFFFF;
+  border: 1px solid rgba(24, 23, 21, 0.18);
+  padding: 8px 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.a-qr img {
+  width: 96px;
+  height: 96px;
+  display: block;
+}
+
+.a-qr span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #181715;
+}
+
+/* ==========================================================================
+   CONCEPT B — OBSIDIAN SCULPTURE
+   Matte Pitch-Black Darkroom · Bespoke Brushed Aluminum & Smoked Glass Art
+   ========================================================================== */
+#concept-b {
+  background: #070709;
+  color: #F4F2EC;
+  padding: 50px 68px 46px;
+}
+
+#concept-b .grain-overlay {
+  opacity: 0.055;
+  mix-blend-mode: screen;
+}
+
+.b-art-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 690px;
+  height: 920px;
+  object-fit: cover;
+  object-position: right top;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.b-art-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, #070709 0%, rgba(7, 7, 9, 0.94) 36%, rgba(7, 7, 9, 0.42) 64%, rgba(7, 7, 9, 0.08) 100%),
+    linear-gradient(180deg, rgba(7, 7, 9, 0.25) 0%, rgba(7, 7, 9, 0.12) 48%, rgba(7, 7, 9, 0.88) 74%, #070709 86%);
+}
+
+.b-top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.b-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.b-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
+}
+
+.b-company-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.b-company {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F4F2EC;
+}
+
+.b-origin {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 236, 0.52);
+}
+
+.b-hero {
+  position: relative;
+  z-index: 5;
+  margin-top: 52px;
+  margin-bottom: 34px;
+  max-width: 600px;
+}
+
+.b-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #7BB9CC;
+  margin-bottom: 16px;
+}
+
+.b-kicker-line {
+  width: 28px;
+  height: 1px;
+  background: #7BB9CC;
+  display: inline-block;
+}
+
+.b-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 76px;
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: #F4F2EC;
+}
+
+.b-title em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 92px;
+  letter-spacing: -0.01em;
+  color: #B2D9E6;
+}
+
+.b-list {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 610px;
+  border-top: 1px solid rgba(244, 242, 236, 0.24);
+}
+
+.b-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid rgba(244, 242, 236, 0.13);
+}
+
+.b-item:last-child {
+  border-bottom: none;
+}
+
+.b-svc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 25.5px;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  color: #F4F2EC;
+  text-shadow: 0 2px 18px rgba(7, 7, 9, 0.9);
+}
+
+.b-dot {
+  width: 6px;
+  height: 6px;
+  background: #7BB9CC;
+  transform: rotate(45deg);
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.b-footer {
+  position: relative;
+  z-index: 5;
+  margin-top: 22px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(244, 242, 236, 0.18);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.b-contact {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.b-contact-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #F4F2EC;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+}
+
+.b-contact-sep {
+  color: rgba(244, 242, 236, 0.28);
+}
+
+.b-web {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #8FC8DA;
+  letter-spacing: 0.01em;
+}
+
+.b-meta {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(244, 242, 236, 0.12);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 236, 0.62);
+}
+
+.b-meta strong {
+  color: #F4F2EC;
+  font-weight: 500;
+}
+
+.b-qr {
+  background: #F4F2EC;
+  border-radius: 3px;
+  padding: 8px 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.b-qr img {
+  width: 94px;
+  height: 94px;
+  display: block;
+}
+
+.b-qr span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0E3B4D;
+}
+
+/* ==========================================================================
+   CONCEPT C — SWISS GRAPHIC STUDIO
+   Authentic ESS Deep Petrol-Teal · Warm Chalk · Muted Architectural Brass
+   Pure Asymmetric Modernist Typography & Tactile Print Grain
+   ========================================================================== */
+#concept-c {
+  background: #0E3B4D;
+  color: #F6F3EC;
+}
+
+#concept-c .grain-overlay {
+  opacity: 0.048;
+  mix-blend-mode: overlay;
+}
+
+.c-top-chalk {
+  background: #F6F3EC;
+  color: #0E3B4D;
+  padding: 46px 64px 36px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 344px;
+}
+
+/* Subtle Swiss architectural brass accent bar on right edge */
+.c-top-chalk::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #C7934B 0%, #C7934B 228px, rgba(14, 59, 77, 0.12) 228px, rgba(14, 59, 77, 0.12) 100%);
+}
+
+.c-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.c-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.c-logo {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  display: block;
+}
+
+.c-imprint {
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  line-height: 1.55;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0E3B4D;
+}
+
+.c-imprint span {
+  display: block;
+  color: #6B7B83;
+}
+
+.c-hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 32px;
+}
+
+.c-display {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 112px;
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.048em;
+  color: #0E3B4D;
+}
+
+.c-display span {
+  color: #C7934B;
+}
+
+.c-swiss-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding-bottom: 8px;
+}
+
+.c-diamond-pair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.c-d-solid {
+  width: 14px;
+  height: 14px;
+  background: #C7934B;
+  transform: rotate(45deg);
+}
+
+.c-d-outline {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #0E3B4D;
+  transform: rotate(45deg);
+}
+
+.c-swiss-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #546A75;
+}
+
+/* Lower Petrol-Teal Swiss Grid Body */
+.c-body {
+  flex: 1;
+  padding: 40px 64px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.c-grid-split {
+  display: grid;
+  grid-template-columns: 164px 1fr;
+  gap: 36px;
+  flex: 1;
+  align-items: stretch;
+}
+
+.c-left-rail {
+  padding-top: 28px;
+  border-top: 1px solid rgba(199, 147, 75, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.c-rail-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #DFB06E;
+}
+
+.c-rail-rule {
+  width: 34px;
+  height: 2px;
+  background: #C7934B;
+}
+
+.c-services-col {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(246, 243, 236, 0.30);
+}
+
+.c-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid rgba(246, 243, 236, 0.15);
+}
+
+.c-row:last-child {
+  border-bottom: none;
+}
+
+.c-svc {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 27.5px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #F6F3EC;
+  line-height: 1.15;
+}
+
+.c-brass-dot {
+  width: 7px;
+  height: 7px;
+  background: #C7934B;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.c-footer {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(246, 243, 236, 0.25);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.c-contact {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.c-contact-primary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+}
+
+.c-c-sep {
+  color: rgba(246, 243, 236, 0.34);
+}
+
+.c-web {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #E3B877;
+  letter-spacing: -0.005em;
+}
+
+.c-legal {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(246, 243, 236, 0.14);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 236, 0.74);
+}
+
+.c-legal strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.c-qr {
+  background: #F6F3EC;
+  padding: 8px 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.c-qr img {
+  width: 94px;
+  height: 94px;
+  display: block;
+}
+
+.c-qr span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0E3B4D;
+}

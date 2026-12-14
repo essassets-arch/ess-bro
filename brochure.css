@@ -1,0 +1,1793 @@
+/* ==========================================================================
+   EMPEROR SMART SOLUTIONS PVT. LTD. — Upgraded Corporate Profile & Portfolio
+   11-Page A4 Portrait (210mm x 297mm) · Swiss Graphic Studio Design System
+   Palette: Deep Petrol-Teal (#0E3B4D) · Warm Chalk (#F6F3EC) · Muted Brass (#C7934B)
+   ========================================================================== */
+
+:root {
+  --teal: #0E3B4D;
+  --teal-deep: #07222E;
+  --teal-abyss: #051720;
+  --teal-mid: #165168;
+  --teal-soft: #E8EFF2;
+  --chalk: #F6F3EC;
+  --chalk-warm: #EDE8DC;
+  --white: #FFFFFF;
+  --brass: #C7934B;
+  --brass-light: #E2B778;
+  --ink: #0E2732;
+  --ink-body: #2E444F;
+  --ink-muted: #5F727C;
+  --rule-light: rgba(14, 59, 77, 0.16);
+  --rule-strong: rgba(14, 59, 77, 0.34);
+  --rule-dark: rgba(246, 243, 236, 0.16);
+  --rule-dark-strong: rgba(246, 243, 236, 0.30);
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: #14191C;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  text-rendering: geometricPrecision;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Screen Preview Toolbar (hidden in print/PDF) ---------- */
+.screen-toolbar {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(7, 34, 46, 0.94);
+  border: 1px solid rgba(246, 243, 236, 0.22);
+  padding: 8px 16px;
+  color: var(--chalk);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+
+.screen-toolbar button {
+  background: var(--chalk);
+  color: var(--teal);
+  border: none;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.brochure-deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 0 48px;
+}
+
+/* ---------- Core A4 Portrait Sheet (210mm x 297mm) ---------- */
+.page {
+  width: 210mm;
+  height: 297mm;
+  position: relative;
+  overflow: hidden;
+  background: var(--chalk);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  page-break-after: always;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+}
+
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Subtle tactile print grain across pages */
+.page-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+@media print {
+  html, body { background: #FFFFFF !important; }
+  .screen-toolbar, .page-grain { display: none !important; }
+  .brochure-deck { padding: 0 !important; gap: 0 !important; }
+  .page { box-shadow: none !important; margin: 0 !important; }
+}
+
+/* ==========================================================================
+   SHARED SWISS STUDIO COMPONENTS
+   ========================================================================== */
+.swiss-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2mm;
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+}
+
+.swiss-kicker.on-light {
+  color: var(--teal);
+}
+
+.brass-diamond {
+  width: 5px;
+  height: 5px;
+  background: var(--brass);
+  transform: rotate(45deg);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.teal-diamond {
+  width: 5px;
+  height: 5px;
+  background: var(--teal);
+  transform: rotate(45deg);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Dark Petrol-Teal Swiss Page Masthead */
+.swiss-band {
+  flex-shrink: 0;
+  background: var(--teal);
+  color: var(--chalk);
+  padding: 9.5mm 14mm 8.5mm;
+  position: relative;
+  z-index: 2;
+}
+
+.swiss-band::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.2mm;
+  background: linear-gradient(90deg, var(--brass) 0%, var(--brass) 42mm, rgba(246, 243, 236, 0.15) 42mm, rgba(246, 243, 236, 0.15) 100%);
+}
+
+.band-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+}
+
+.band-title {
+  font-family: var(--font-display);
+  font-size: 21pt;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: var(--white);
+  margin-top: 2mm;
+}
+
+.band-title span {
+  color: var(--brass-light);
+}
+
+.band-sub {
+  font-size: 8.6pt;
+  line-height: 1.45;
+  color: rgba(246, 243, 236, 0.80);
+  margin-top: 2mm;
+  max-width: 152mm;
+}
+
+.band-logo {
+  width: 12.5mm;
+  height: 12.5mm;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.94;
+}
+
+/* Running Swiss Folio Footer */
+.running-footer {
+  margin-top: auto;
+  flex-shrink: 0;
+  padding: 3.8mm 14mm 4.6mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.running-footer.on-chalk {
+  background: var(--chalk);
+  color: var(--ink-muted);
+  border-top: 0.35mm solid var(--rule-light);
+}
+
+.running-footer.on-teal {
+  background: var(--teal-deep);
+  color: rgba(246, 243, 236, 0.68);
+  border-top: 0.35mm solid var(--rule-dark);
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2mm;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.running-footer.on-teal .footer-brand {
+  color: var(--chalk);
+}
+
+.footer-pg {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.running-footer.on-teal .footer-pg {
+  color: var(--brass-light);
+}
+
+/* Crisp Architectural Screenshot Frame (NO cheesy traffic-light circles) */
+.shot-frame {
+  background: var(--white);
+  border: 0.35mm solid var(--rule-strong);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.shot-bar {
+  background: var(--teal-deep);
+  color: rgba(246, 243, 236, 0.84);
+  padding: 1.6mm 3mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3mm;
+  font-family: var(--font-mono);
+  font-size: 6.4pt;
+  letter-spacing: 0.05em;
+}
+
+.shot-bar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8mm;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shot-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6mm;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 6.3pt;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--teal);
+  background: var(--chalk);
+  border: 0.3mm solid var(--rule-light);
+  padding: 1mm 2.4mm;
+}
+
+/* ==========================================================================
+   PAGE 01 — SWISS MONOLITH COVER (ZERO PEOPLE · ZERO FAKE STATS)
+   ========================================================================== */
+.p1-cover {
+  background: var(--teal-deep);
+  color: var(--chalk);
+}
+
+.p1-top-chalk {
+  background: var(--chalk);
+  color: var(--teal);
+  padding: 13mm 15mm 11mm;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.p1-top-chalk::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.6mm;
+  background: linear-gradient(90deg, var(--brass) 0%, var(--brass) 56mm, rgba(14, 59, 77, 0.14) 56mm, rgba(14, 59, 77, 0.14) 100%);
+}
+
+.p1-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 8mm;
+  border-bottom: 0.35mm solid var(--rule-light);
+}
+
+.p1-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+
+.p1-logo {
+  width: 17mm;
+  height: 17mm;
+  object-fit: contain;
+  display: block;
+}
+
+.p1-org-name {
+  font-family: var(--font-mono);
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  line-height: 1.45;
+}
+
+.p1-org-name span {
+  display: block;
+  font-size: 7pt;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.p1-folio-right {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.p1-folio-right strong {
+  display: block;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.p1-headline-block {
+  padding-top: 9mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8mm;
+}
+
+.p1-headline {
+  font-family: var(--font-display);
+  font-size: 36pt;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  color: var(--teal);
+}
+
+.p1-headline em {
+  font-style: normal;
+  display: block;
+  color: var(--teal-deep);
+}
+
+.p1-headline span.dot {
+  color: var(--brass);
+}
+
+.p1-edition-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2.2mm;
+  padding-bottom: 1.5mm;
+  flex-shrink: 0;
+}
+
+.p1-diamonds {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+}
+
+.p1-d-open {
+  width: 3.4mm;
+  height: 3.4mm;
+  border: 0.4mm solid var(--teal);
+  transform: rotate(45deg);
+}
+
+.p1-d-solid {
+  width: 3.4mm;
+  height: 3.4mm;
+  background: var(--brass);
+  transform: rotate(45deg);
+}
+
+.p1-edition-txt {
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Lower Cover Monolith Stage */
+.p1-lower-stage {
+  flex: 1;
+  background: #082430;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.p1-left-col {
+  padding: 13mm 10mm 12mm 15mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 4;
+}
+
+.p1-intro-lead {
+  font-size: 10.6pt;
+  line-height: 1.62;
+  color: rgba(246, 243, 236, 0.90);
+  font-weight: 400;
+}
+
+.p1-intro-lead strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.p1-brass-rule {
+  width: 14mm;
+  height: 0.8mm;
+  background: var(--brass);
+  margin: 7mm 0;
+}
+
+.p1-contents-head {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  margin-bottom: 3.5mm;
+}
+
+.p1-contents-list {
+  border-top: 0.3mm solid var(--rule-dark-strong);
+}
+
+.p1-contents-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3.2mm 0;
+  border-bottom: 0.3mm solid var(--rule-dark);
+  font-family: var(--font-display);
+  font-size: 9.8pt;
+  font-weight: 500;
+  color: var(--chalk);
+}
+
+.p1-contents-row span.pg {
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  color: var(--brass-light);
+}
+
+.p1-right-art {
+  position: relative;
+  overflow: hidden;
+  background: #082430;
+}
+
+.p1-right-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.94;
+}
+
+.p1-art-blend {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #082430 0%, rgba(8, 36, 48, 0.72) 15%, rgba(8, 36, 48, 0.0) 46%),
+    linear-gradient(180deg, rgba(8, 36, 48, 0.45) 0%, rgba(8, 36, 48, 0.0) 20%, rgba(5, 22, 31, 0.65) 100%);
+}
+
+.p1-bottom-colophon {
+  flex-shrink: 0;
+  background: var(--teal-abyss);
+  border-top: 0.35mm solid var(--rule-dark-strong);
+  padding: 5.5mm 15mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 236, 0.78);
+  position: relative;
+  z-index: 4;
+}
+
+.p1-bottom-colophon strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.p1-bottom-link {
+  color: var(--brass-light);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   PAGE 02 — ABOUT US & HOW WE WORK (HONEST · GROUNDED · ZERO FAKE PEOPLE)
+   ========================================================================== */
+.p2-upper {
+  padding: 10mm 14mm 8.5mm;
+  background: var(--chalk);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 9mm;
+  align-items: start;
+  position: relative;
+  z-index: 2;
+}
+
+.p2-lead-h {
+  font-family: var(--font-display);
+  font-size: 16.5pt;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: var(--teal);
+  margin-bottom: 4.5mm;
+}
+
+.p2-copy {
+  font-size: 9.2pt;
+  line-height: 1.62;
+  color: var(--ink-body);
+  margin-bottom: 3.5mm;
+}
+
+.p2-copy strong {
+  color: var(--teal-deep);
+  font-weight: 700;
+}
+
+.p2-quote-rule {
+  margin-top: 4.5mm;
+  padding: 4mm 0 4mm 4.5mm;
+  border-left: 1.1mm solid var(--brass);
+  font-family: var(--font-display);
+  font-size: 9.8pt;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--teal);
+}
+
+.p2-arch-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5mm;
+}
+
+.p2-arch-frame {
+  width: 100%;
+  height: 76mm;
+  border: 0.35mm solid var(--rule-strong);
+  overflow: hidden;
+  background: var(--chalk-warm);
+}
+
+.p2-arch-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+.p2-arch-caption {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 6.5pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Mid Principles Strip (Clean 3-Column Swiss Rules) */
+.p2-principles {
+  margin: 0 14mm 8.5mm;
+  padding-top: 6mm;
+  border-top: 0.45mm solid var(--teal);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7mm;
+  position: relative;
+  z-index: 2;
+}
+
+.p2-prin-item h4 {
+  font-family: var(--font-display);
+  font-size: 9.8pt;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 2mm;
+}
+
+.p2-prin-item p {
+  font-size: 8.2pt;
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+/* Lower Petrol-Teal Process Section ("How We Work") */
+.p2-process-band {
+  flex: 1;
+  background: var(--teal);
+  color: var(--chalk);
+  padding: 9mm 14mm 8mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.p2-process-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 5mm;
+  border-bottom: 0.35mm solid var(--rule-dark-strong);
+}
+
+.p2-process-title {
+  font-family: var(--font-display);
+  font-size: 18pt;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--white);
+  margin-top: 1.8mm;
+}
+
+.p2-process-sub {
+  font-size: 8.3pt;
+  color: rgba(246, 243, 236, 0.78);
+  max-width: 78mm;
+  text-align: right;
+  line-height: 1.45;
+}
+
+.p2-steps-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: 2mm;
+}
+
+.p2-step-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 18mm 48mm 1fr;
+  gap: 5mm;
+  align-items: center;
+  border-bottom: 0.3mm solid var(--rule-dark);
+}
+
+.p2-step-row:last-child {
+  border-bottom: none;
+}
+
+.p2-step-num {
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--brass-light);
+}
+
+.p2-step-name {
+  font-family: var(--font-display);
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.p2-step-desc {
+  font-size: 8.3pt;
+  line-height: 1.44;
+  color: rgba(246, 243, 236, 0.80);
+}
+
+/* ==========================================================================
+   PAGE 03 — OUR SERVICES (STRICTLY 7 REAL SERVICES · SWISS ASYMMETRIC GRID)
+   ========================================================================== */
+.p3-services {
+  background: var(--teal);
+  color: var(--chalk);
+}
+
+.p3-top-chalk {
+  background: var(--chalk);
+  color: var(--teal);
+  padding: 12mm 14mm 9.5mm;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.p3-top-chalk::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.4mm;
+  background: linear-gradient(90deg, var(--brass) 0%, var(--brass) 48mm, rgba(14, 59, 77, 0.14) 48mm, rgba(14, 59, 77, 0.14) 100%);
+}
+
+.p3-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10mm;
+}
+
+.p3-big-title {
+  font-family: var(--font-display);
+  font-size: 38pt;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  color: var(--teal);
+  margin-top: 2.5mm;
+}
+
+.p3-big-title span {
+  color: var(--brass);
+}
+
+.p3-top-sub {
+  font-size: 8.9pt;
+  line-height: 1.52;
+  color: var(--ink-body);
+  max-width: 82mm;
+  text-align: right;
+  padding-bottom: 1.5mm;
+}
+
+.p3-body-teal {
+  flex: 1;
+  padding: 9mm 14mm 8mm;
+  display: grid;
+  grid-template-columns: 36mm 1fr;
+  gap: 8mm;
+  position: relative;
+  z-index: 2;
+}
+
+.p3-rail {
+  padding-top: 4.5mm;
+  border-top: 0.45mm solid var(--brass);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.p3-rail-lbl {
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.55;
+  color: var(--brass-light);
+}
+
+.p3-rail-rule {
+  width: 10mm;
+  height: 0.6mm;
+  background: var(--brass);
+  margin-top: 3.5mm;
+}
+
+.p3-rail-note {
+  font-size: 7.8pt;
+  line-height: 1.55;
+  color: rgba(246, 243, 236, 0.68);
+  padding-top: 4mm;
+  border-top: 0.3mm solid var(--rule-dark);
+}
+
+.p3-rail-note strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  margin-bottom: 1.5mm;
+}
+
+.p3-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 0.45mm solid var(--rule-dark-strong);
+}
+
+.p3-svc-row {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5mm 0;
+  border-bottom: 0.3mm solid var(--rule-dark);
+}
+
+.p3-svc-row:last-child {
+  border-bottom: none;
+}
+
+.p3-svc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+}
+
+.p3-svc-title {
+  font-family: var(--font-display);
+  font-size: 13pt;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.p3-svc-desc {
+  font-size: 8.3pt;
+  line-height: 1.46;
+  color: rgba(246, 243, 236, 0.78);
+  margin-top: 1.4mm;
+  max-width: 132mm;
+}
+
+/* ==========================================================================
+   PAGE 04 — IN-HOUSE SAAS PRODUCTS (CONVOZA · PULSEDM · TALKNEX)
+   ========================================================================== */
+.p4-body {
+  flex: 1;
+  padding: 5.2mm 14mm 4.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+  position: relative;
+  z-index: 2;
+}
+
+.saas-row {
+  flex: 1;
+  background: var(--white);
+  border: 0.35mm solid var(--rule-light);
+  border-top: 0.85mm solid var(--teal);
+  padding: 3.4mm 4.4mm;
+  display: grid;
+  grid-template-columns: 72mm 1fr;
+  gap: 5.5mm;
+  align-items: center;
+}
+
+.saas-row .shot-img {
+  height: 41mm;
+}
+
+.saas-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3mm;
+  margin-bottom: 1.2mm;
+}
+
+.saas-kicker {
+  font-family: var(--font-mono);
+  font-size: 6.4pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.live-url {
+  font-family: var(--font-mono);
+  font-size: 6.6pt;
+  font-weight: 600;
+  color: var(--teal);
+  border-bottom: 0.3mm solid rgba(14, 59, 77, 0.32);
+  padding-bottom: 0.3mm;
+}
+
+.saas-title {
+  font-family: var(--font-display);
+  font-size: 13pt;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--teal-deep);
+  line-height: 1.08;
+}
+
+.saas-sub {
+  font-size: 8pt;
+  font-weight: 600;
+  color: var(--teal-mid);
+  margin: 0.6mm 0 2mm;
+}
+
+.problem-strip {
+  background: var(--chalk);
+  border-left: 0.9mm solid var(--brass);
+  padding: 1.8mm 2.8mm;
+  margin-bottom: 2mm;
+}
+
+.problem-strip strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 6pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.5mm;
+}
+
+.problem-strip p {
+  font-size: 7.5pt;
+  line-height: 1.38;
+  color: var(--ink-body);
+}
+
+.built-copy {
+  font-size: 7.5pt;
+  line-height: 1.4;
+  color: var(--ink-body);
+  margin-bottom: 2mm;
+}
+
+.built-copy strong {
+  color: var(--teal-deep);
+}
+
+/* ==========================================================================
+   PAGE 05 — CUSTOM CRM CASE STUDY 01 (HIMALAYA CRM · ZERO HYPE TILES)
+   ========================================================================== */
+.p5-body {
+  flex: 1;
+  padding: 5.2mm 14mm 4.5mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4mm;
+  position: relative;
+  z-index: 2;
+}
+
+.crm-brief-grid {
+  background: var(--white);
+  border: 0.35mm solid var(--rule-light);
+  border-top: 0.85mm solid var(--teal);
+  padding: 3.6mm 5mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5.5mm;
+}
+
+.crm-brief-col h4 {
+  font-family: var(--font-mono);
+  font-size: 6.6pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 1.3mm;
+  display: flex;
+  align-items: center;
+  gap: 1.8mm;
+}
+
+.crm-brief-col p {
+  font-size: 7.8pt;
+  line-height: 1.44;
+  color: var(--ink-body);
+}
+
+.crm-shot-block {
+  background: var(--white);
+  border: 0.35mm solid var(--rule-light);
+  padding: 2.8mm 3.6mm 2.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8mm;
+}
+
+.crm-shot-block .shot-img {
+  height: 67.5mm;
+  object-fit: contain;
+  background: #F8FAFC;
+}
+
+.shot-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+  padding-top: 1mm;
+  border-top: 0.25mm solid var(--rule-light);
+}
+
+.shot-cap strong {
+  font-family: var(--font-display);
+  font-size: 8.1pt;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.shot-cap span {
+  font-size: 7.2pt;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   PAGE 06 — CUSTOM CRMs 02 & 03 (ORGANIC HILLS & MEL AYURVEDA)
+   ========================================================================== */
+.p6-body {
+  flex: 1;
+  padding: 5.2mm 14mm 4.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+  position: relative;
+  z-index: 2;
+}
+
+.crm-dual-card {
+  flex: 1;
+  background: var(--white);
+  border: 0.35mm solid var(--rule-light);
+  border-top: 0.85mm solid var(--teal);
+  padding: 3.4mm 4.4mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.2mm;
+}
+
+.crm-dual-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+  padding-bottom: 1.8mm;
+  border-bottom: 0.3mm solid var(--rule-light);
+}
+
+.crm-dual-head h3 {
+  font-family: var(--font-display);
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+.crm-dual-tag {
+  font-family: var(--font-mono);
+  font-size: 6.2pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.crm-dual-card .shot-img {
+  height: 49.5mm;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.crm-dual-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+}
+
+.crm-note {
+  background: var(--chalk);
+  border-left: 0.8mm solid var(--teal);
+  padding: 2mm 2.8mm;
+}
+
+.crm-note.accent {
+  border-left-color: var(--brass);
+}
+
+.crm-note h5 {
+  font-family: var(--font-mono);
+  font-size: 6pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.7mm;
+}
+
+.crm-note p {
+  font-size: 7.2pt;
+  line-height: 1.38;
+  color: var(--ink-body);
+}
+
+/* ==========================================================================
+   PAGE 07 — MOBILE APPLICATION PORTFOLIO (5 LIVE PLAY STORE APPS)
+   ========================================================================== */
+.p7-body {
+  flex: 1;
+  padding: 8mm 14mm 7mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4.5mm;
+  position: relative;
+  z-index: 2;
+}
+
+.app-row {
+  flex: 1;
+  background: var(--white);
+  border: 0.35mm solid var(--rule-light);
+  border-left: 1.1mm solid var(--teal);
+  padding: 4.2mm 5mm;
+  display: grid;
+  grid-template-columns: 20mm 1fr;
+  gap: 5.5mm;
+  align-items: center;
+}
+
+.app-icon-wrap {
+  width: 20mm;
+  height: 20mm;
+  border: 0.35mm solid var(--rule-light);
+  overflow: hidden;
+  background: var(--chalk);
+}
+
+.app-icon-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.app-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4mm;
+  margin-bottom: 1.5mm;
+}
+
+.app-name-group {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+}
+
+.app-name-group h3 {
+  font-family: var(--font-display);
+  font-size: 11.8pt;
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+.app-cat {
+  font-family: var(--font-mono);
+  font-size: 6.5pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.play-link {
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chalk);
+  background: var(--teal);
+  padding: 1.4mm 3.2mm;
+  white-space: nowrap;
+}
+
+.app-prob {
+  font-size: 8pt;
+  line-height: 1.46;
+  color: var(--ink-body);
+  margin-bottom: 2.2mm;
+}
+
+.app-prob strong {
+  color: var(--teal-deep);
+}
+
+/* ==========================================================================
+   PAGE 08 — WEBSITE PORTFOLIO SPOTLIGHT (8 LIVE PREVIEWS)
+   ========================================================================== */
+.p8-body {
+  flex: 1;
+  padding: 5mm 14mm 4.5mm;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 3.4mm 4.6mm;
+  position: relative;
+  z-index: 2;
+}
+
+.spot-card {
+  background: var(--white);
+  border: 0.35mm solid var(--rule-light);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.spot-img {
+  width: 100%;
+  height: 31.5mm;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  border-bottom: 0.3mm solid var(--rule-light);
+}
+
+.spot-info {
+  flex: 1;
+  padding: 1.8mm 2.8mm 1.8mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8mm;
+}
+
+.spot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2mm;
+}
+
+.spot-head h4 {
+  font-family: var(--font-display);
+  font-size: 8.8pt;
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+.spot-head span {
+  font-family: var(--font-mono);
+  font-size: 6.1pt;
+  font-weight: 500;
+  color: var(--teal-mid);
+}
+
+.spot-desc {
+  font-size: 6.85pt;
+  line-height: 1.34;
+  color: var(--ink-body);
+}
+
+.spot-desc strong {
+  color: var(--teal);
+}
+
+/* ==========================================================================
+   PAGES 09 & 10 — COMPLETE WEBSITE DIRECTORY (30 LIVE WEBSITES)
+   ========================================================================== */
+.p-dir-body {
+  flex: 1;
+  padding: 6.5mm 14mm 6mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5.5mm;
+  position: relative;
+  z-index: 2;
+}
+
+.dir-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 2mm;
+  border-bottom: 0.5mm solid var(--teal);
+  margin-bottom: 3mm;
+}
+
+.dir-head h3 {
+  font-family: var(--font-display);
+  font-size: 10.2pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2mm;
+}
+
+.dir-head span.sub-lbl {
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.dir-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.8mm 4.2mm;
+}
+
+.dir-grid.spacious {
+  gap: 3.4mm 4.4mm;
+}
+
+.dir-item {
+  background: var(--white);
+  border: 0.3mm solid var(--rule-light);
+  border-left: 0.85mm solid var(--teal);
+  padding: 2.6mm 3.4mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+.dir-item.full-span {
+  grid-column: span 2;
+}
+
+.dir-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2.5mm;
+}
+
+.dir-name {
+  font-family: var(--font-display);
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+.dir-url {
+  font-family: var(--font-mono);
+  font-size: 6.4pt;
+  font-weight: 500;
+  color: var(--teal-mid);
+  white-space: nowrap;
+}
+
+.dir-desc {
+  font-size: 7.2pt;
+  line-height: 1.38;
+  color: var(--ink-body);
+}
+
+.dir-desc strong {
+  color: var(--teal);
+}
+
+.p10-callout {
+  background: var(--teal);
+  color: var(--chalk);
+  padding: 5.5mm 6.5mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8mm;
+  border-left: 1.4mm solid var(--brass);
+}
+
+.p10-callout h4 {
+  font-family: var(--font-display);
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 1.2mm;
+}
+
+.p10-callout p {
+  font-size: 7.9pt;
+  line-height: 1.44;
+  color: rgba(246, 243, 236, 0.80);
+}
+
+.p10-cta {
+  background: var(--chalk);
+  color: var(--teal);
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2.8mm 5mm;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   PAGE 11 — INDUSTRIES, TECHNOLOGY STACK & CONTACT (CLEAN SWISS FINALE)
+   ========================================================================== */
+.p11-top-chalk {
+  padding: 9mm 14mm 8mm;
+  background: var(--chalk);
+  display: flex;
+  flex-direction: column;
+  gap: 6.5mm;
+  position: relative;
+  z-index: 2;
+}
+
+.p11-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 2mm;
+  border-bottom: 0.5mm solid var(--teal);
+  margin-bottom: 3.5mm;
+}
+
+.p11-sec-head h3 {
+  font-family: var(--font-display);
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2mm;
+}
+
+.p11-sec-head span {
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.p11-ind-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.8mm;
+}
+
+.p11-ind-item {
+  background: var(--white);
+  border: 0.3mm solid var(--rule-light);
+  border-top: 0.75mm solid var(--teal);
+  padding: 3.2mm 3.5mm;
+  font-family: var(--font-display);
+  font-size: 8.2pt;
+  font-weight: 600;
+  color: var(--teal-deep);
+  line-height: 1.28;
+}
+
+.p11-tech-table {
+  border-top: 0.35mm solid var(--rule-strong);
+  background: var(--white);
+  border-left: 0.3mm solid var(--rule-light);
+  border-right: 0.3mm solid var(--rule-light);
+}
+
+.p11-tech-row {
+  display: grid;
+  grid-template-columns: 42mm 1fr;
+  gap: 4mm;
+  align-items: center;
+  padding: 2.8mm 4mm;
+  border-bottom: 0.3mm solid var(--rule-light);
+}
+
+.p11-tech-cat {
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.p11-tech-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6mm 2.2mm;
+  font-size: 8pt;
+  font-weight: 500;
+  color: var(--ink-body);
+}
+
+.p11-tech-sep {
+  color: var(--brass);
+}
+
+/* Lower Petrol-Teal Contact & Colophon Finale */
+.p11-connect {
+  flex: 1;
+  background: linear-gradient(155deg, #0E3B4D 0%, #07222E 100%);
+  color: var(--chalk);
+  padding: 9.5mm 14mm 8mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.p11-connect::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.4mm;
+  background: linear-gradient(90deg, var(--brass) 0%, var(--brass) 48mm, rgba(246, 243, 236, 0.15) 48mm, rgba(246, 243, 236, 0.15) 100%);
+}
+
+.p11-connect-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+  padding-bottom: 6mm;
+  border-bottom: 0.35mm solid var(--rule-dark-strong);
+}
+
+.p11-connect-title {
+  font-family: var(--font-display);
+  font-size: 25pt;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--white);
+  margin-top: 2mm;
+}
+
+.p11-connect-title span {
+  color: var(--brass-light);
+}
+
+.p11-connect-sub {
+  font-size: 8.6pt;
+  line-height: 1.5;
+  color: rgba(246, 243, 236, 0.80);
+  margin-top: 2.5mm;
+  max-width: 126mm;
+}
+
+.p11-logo-white {
+  width: 16mm;
+  height: 16mm;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.p11-contact-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 10mm;
+  padding: 6mm 0;
+  align-items: start;
+}
+
+.p11-col-lbl {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass-light);
+  margin-bottom: 3.5mm;
+}
+
+.p11-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+
+.p11-c-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5mm;
+}
+
+.p11-c-k {
+  font-family: var(--font-mono);
+  font-size: 6.3pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 236, 0.58);
+}
+
+.p11-c-v {
+  font-size: 9pt;
+  font-weight: 600;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.38;
+}
+
+.p11-c-v.brass {
+  color: var(--brass-light);
+}
+
+.p11-office-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 5mm;
+  margin-top: 4.5mm;
+  padding-top: 4.5mm;
+  border-top: 0.3mm solid var(--rule-dark);
+}
+
+.p11-qr-box {
+  background: var(--chalk);
+  padding: 2.2mm 2.2mm 1.8mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1mm;
+  flex-shrink: 0;
+}
+
+.p11-qr-box img {
+  width: 24mm;
+  height: 24mm;
+  display: block;
+}
+
+.p11-qr-box span {
+  font-family: var(--font-mono);
+  font-size: 5.8pt;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.p11-billing-bar {
+  padding-top: 4.5mm;
+  border-top: 0.35mm solid var(--rule-dark-strong);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6mm;
+  font-family: var(--font-mono);
+  font-size: 6.9pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 236, 0.78);
+}
+
+.p11-billing-bar strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.p11-signoff {
+  flex-shrink: 0;
+  background: var(--teal-abyss);
+  padding: 4.2mm 14mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 8.6pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  position: relative;
+  z-index: 2;
+}
+
+.p11-signoff span {
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--brass-light);
+}

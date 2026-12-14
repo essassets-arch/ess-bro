@@ -1,0 +1,17 @@
+{
+  "name": "ess-bro",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "export-pdf": "node scripts/export-pdf.mjs --pdf-only",
+    "export-all": "node scripts/export-pdf.mjs",
+    "export-concepts": "node scripts/export-services-concepts.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

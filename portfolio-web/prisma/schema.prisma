@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  role         String         @default("OWNER") // OWNER | EDITOR
+  passwordHash String
+  active       Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  sessions     AdminSession[]
+  auditLogs    AuditLog[]
+}
+
+model AdminSession {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  csrfToken String
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userAgent String?
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Category {
+  id         String    @id @default(cuid())
+  slug       String    @unique
+  indexLabel String
+  label      String
+  shortLabel String
+  headline   String
+  summary    String
+  sortOrder  Int       @default(0)
+  isVisible  Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  projects   Project[]
+
+  @@index([isVisible, sortOrder])
+}
+
+model Project {
+  id                  String    @id @default(cuid())
+  slug                String    @unique
+  name                String
+  categoryId          String
+  category            Category  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  featured            Boolean   @default(false)
+  inHouse             Boolean   @default(false)
+  isPublished         Boolean   @default(true)
+  sortOrder           Int       @default(0)
+  sector              String
+  tagline             String
+  problemSolved       String
+  whatWeEngineered    String
+  deliverablesJson    String    @default("[]")
+  liveUrl             String?
+  storeUrl            String?
+  demoMode            String    @default("live-iframe") // live-iframe | interactive-sandbox | guided-viewport | mobile-showcase
+  sandboxId           String?
+  screenshot          String?
+  secondaryScreenshot String?
+  appIcon             String?
+  deletedAt           DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([categoryId, isPublished, sortOrder])
+  @@index([deletedAt, isPublished, sortOrder])
+  @@index([featured, sortOrder])
+}
+
+model ClientBrief {
+  id            String   @id @default(cuid())
+  referenceId   String   @unique
+  name          String   @default("")
+  email         String
+  systemType    String
+  timeline      String
+  overview      String
+  status        String   @default("NEW") // NEW | IN_REVIEW | QUOTED | WON | ARCHIVED
+  internalNotes String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+}
+
+model SiteSettings {
+  id              String   @id @default("default")
+  companyName     String
+  tagline         String
+  heroKicker      String
+  heroHeadline    String
+  heroSubtitle    String
+  primaryCtaLabel String
+  salesEmail      String
+  contactEmail    String
+  phone           String
+  whatsappUrl     String
+  officeAddress   String
+  gstin           String
+  currenciesNote  String
+  overlapNote     String
+  updatedAt       DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String     @id @default(cuid())
+  actorId    String?
+  actor      AdminUser? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorEmail String
+  action     String
+  entityType String
+  entityId   String
+  summary    String
+  createdAt  DateTime   @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+}
